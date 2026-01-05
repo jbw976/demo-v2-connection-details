@@ -1,0 +1,7 @@
+apiVersion: example.org/v1alpha1
+kind: XSecretTest
+metadata:
+  name: test-secrets
+spec:
+  writeConnectionSecretToRef:
+    name: my-access-key-secret

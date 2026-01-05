@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-reader
+  labels:
+    app: demo
+spec:
+  containers:
+  - name: busybox
+    image: busybox:1.36
+    command: ["/bin/sh", "-c"]
+    args:
+    - |
+      echo "Secret value from USER_0: $USER_0"
+      echo "Secret value from USER_1: $USER_1"
+      echo "All environment variables:"
+      env | grep -E "USER_0|USER_1"
+      echo "Done - sleeping forever"
+      sleep infinity
+    env:
+    - name: USER_0
+      valueFrom:
+        secretKeyRef:
+          name: my-keys-connection-details
+          key: user-0
+    - name: USER_1
+      valueFrom:
+        secretKeyRef:
+          name: my-keys-connection-details
+          key: user-1
+  restartPolicy: Never

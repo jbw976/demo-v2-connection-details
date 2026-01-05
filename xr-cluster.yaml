@@ -1,0 +1,8 @@
+apiVersion: example.org/v1alpha1
+kind: ClusterUserAccessKey
+metadata:
+  name: my-keys
+spec:
+  crossplane:
+    compositionRef:
+      name: clusteruseraccesskeys-patch-and-transform

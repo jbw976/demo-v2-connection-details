@@ -1,0 +1,59 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: xsecrettest.example.org
+spec:
+  writeConnectionSecretsToNamespace: xr-sec-ns
+  compositeTypeRef:
+    apiVersion: example.org/v1alpha1
+    kind: XSecretTest
+  mode: Pipeline
+  pipeline:
+  - step: patch-and-transform
+    functionRef:
+      name: function-patch-and-transform
+    input:
+      apiVersion: pt.fn.crossplane.io/v1beta1
+      kind: Resources
+      resources:
+      - name: user
+        base:
+          apiVersion: iam.aws.upbound.io/v1beta1
+          kind: User
+          spec:
+            forProvider: {}
+      - name: key
+        base:
+          apiVersion: iam.aws.upbound.io/v1beta1
+          kind: AccessKey
+          spec:
+            forProvider:
+              userSelector:
+                matchControllerRef: true
+            writeConnectionSecretToRef:
+              namespace: mr-sec-ns
+              name: accesskey-secret
+        connectionDetails:
+        - name: user
+          type: FromConnectionSecretKey
+          fromConnectionSecretKey: username
+        - name: password
+          type: FromConnectionSecretKey
+          fromConnectionSecretKey: password
+        - name: secret
+          type: FromConnectionSecretKey
+          fromConnectionSecretKey: attribute.secret
+        - name: smtp
+          type: FromConnectionSecretKey
+          fromConnectionSecretKey: attribute.ses_smtp_password_v4
+        patches:
+          - fromFieldPath: "metadata.uid"
+            toFieldPath: "spec.writeConnectionSecretToRef.name"
+            transforms:
+              - type: string
+                string:
+                  type: Format
+                  fmt: "%s-accesskey-secret"
+  - step: ready
+    functionRef:
+      name: function-auto-ready
