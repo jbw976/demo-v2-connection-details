@@ -45,22 +45,40 @@ kubectl apply -f providerconfig.yaml
 
 ## v2 examples
 
+```
 kubectl apply -f xrd.yaml
 kubectl apply -f xrd-cluster.yaml
+```
+
+```
 kubectl apply -f composition-go-templating.yaml
 kubectl apply -f composition-python.yaml
 kubectl apply -f composition-kcl.yaml
 kubectl apply -f composition-p-and-t.yaml
 kubectl apply -f composition-p-and-t-cluster.yaml
+```
 
+### Namespaced scoped XR
 
+```
 kubectl apply -f xr.yaml
+```
+
+```
 crossplane beta trace useraccesskey.example.org/my-keys
+```
 
+### Cluster scoped XR
 
+```
 kubectl apply -f xr-cluster.yaml
-crossplane beta trace clusteruseraccesskey.example.org/my-keys
+```
 
+```
+crossplane beta trace clusteruseraccesskey.example.org/my-keys
+```
+
+### Verifying connection details
 
 ```
 kubectl describe secret -l crossplane.io/composite=cool-user
@@ -79,20 +97,22 @@ user-0:      20 bytes
 user-1:      20 bytes
 ```
 
-
-
-
 ## v1 test - how did connection secrets work in v1?
 
+```
 kubectl create namespace xr-sec-ns
 kubectl create namespace mr-sec-ns
+```
 
-
+```
 kubectl apply -f v1/xrd.yaml
 kubectl apply -f v1/composition.yaml
+```
 
-
+```
 kubectl apply -f v1/claim.yaml
+```
 
+```
 crossplane beta trace secrettest.example.org/test-secrets -s
-
+```
